@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ToDo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<style>
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+    body {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        background-color: #f5f5f7;
+        font-family: "Noto Sans JP", sans-serif;
+        padding: 60px 20px;
+    }
+    h1 {
+        font-size: 28px;
+        font-weight: 700;
+        margin-bottom: 30px;
+        color: #1a1a1a;
+        letter-spacing: 0.05em;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+    form {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 30px;
+    }
+    input[type="text"] {
+        padding: 10px 16px;
+        border: 1px solid #ddd;
+        border-radius: 10px;
+        font-size: 15px;
+        outline: none;
+        width: 240px;
+        background: white;
+        transition: border 0.2s;
+        height: 100px;
+    }
+    input[type="text"]:focus {
+        border-color: #888;
+    }
+    button {
+        padding: 10px 20px;
+        background-color: #1a1a1a;
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-size: 15px;
+        cursor: pointer;
+        transition: background 0.2s;
+    }
+    button:hover {
+        background-color: #444;
+    }
+    ul {
+        list-style: none;
+        max-width: 900px;
+        cursor: pointer;
+        display: flex;
+        align-self: flex-start;
+        gap: 10px;
+        flex-wrap: wrap;
+        width: 100%;
+    }
+    li {
+        background-color: white;
+        padding: 16px 20px;
+        border-radius: 14px;
+        margin: 8px 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: left;
+        box-shadow: 0 1px 4px rgba(185, 40, 190, 0.989);
+        transition: 0.2s;
+         width: 400px;
+        height: 200px;
+        align-items: flex-start;
+    }
+    li:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+    }
+    small {
+        font-size: 12px;
+        color: #aaa;
+    }
+    .delete-btn {
+    background-color: #3a9ac3;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 4px 16px;
+    font-size: 12px;
+    cursor: pointer;
+}
+.edit-btn {
+    background-color: #4caf50;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 12px;
+    cursor: pointer;
+    height: 30px;
+}
+.edit-btn:hover {
+    background-color: #388e3c;
+}
+</style>
+<body>
+
+<h1>ToDo</h1>
+
+<form action="/add" method="post">
+    <input type="text" name="todo" placeholder="タスクを入力...">
+    <button type="submit">追加</button>
+</form>
+
+<ul class="text">
+{% for todo in todos %}
+<li>
+    <span>{{ todo.text }}</span>
+    <small>{{ todo.time }}</small>
+    <div style="display:flex; gap:5px;">
+        <form action="/delete/{{ loop.index0 }}" method="POST">
+            <button type="submit" class="delete-btn">削除</button>
+        </form>
+        <button class="edit-btn" onclick="toggleEdit(this)">編集</button>
+        <form action="/edit/{{ loop.index0 }}" method="POST" class="edit-form" style="display:none;">
+            <input type="text" name="text" value="{{ todo.text }}">
+        </form>
+    </div>
+</li>
+{% endfor %}
+</ul>
+</body>
+</html>
+<script>
+function toggleEdit(btn) {
+    const form = btn.nextElementSibling;
+    if (form.style.display === "none") {
+        form.style.display = "flex";
+    } else {
+        form.submit();
+    }
+}
+</script>
